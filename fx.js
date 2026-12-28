@@ -1,0 +1,13 @@
+'use strict';
+/* full-screen effects: confetti, coins, big-win card */
+const FX=(()=>{let cv,g,P=[],on=false,last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function init(){cv=h('canvas',{id:'fx','aria-hidden':'true'});document.body.append(cv);g=cv.getContext('2d')}
+ function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)}
+ function loop(t){const dt=Math.min(40,t-last)/1000;last=t;g.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vy+=p.gr*dt;p.vx*=1-.8*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;p.l-=dt;g.save();g.translate(p.x,p.y);g.globalAlpha=Math.max(0,Math.min(1,p.l*2));if(p.coin){const w=Math.abs(Math.cos(p.a));g.scale(Math.max(.08,w),1);g.beginPath();g.arc(0,0,p.s,0,7);g.fillStyle='#e8940c';g.fill();g.beginPath();g.arc(0,0,p.s*.78,0,7);g.fillStyle='#ffc94d';g.fill()}else{g.rotate(p.a);g.scale(1,Math.cos(p.a*1.7));g.fillStyle=p.c;g.fillRect(-p.s,-p.s/2,p.s*2,p.s)}g.restore()}
+  P=P.filter(p=>p.l>0&&p.y<innerHeight+40);if(P.length)requestAnimationFrame(loop);else{on=false;g.clearRect(0,0,innerWidth,innerHeight)}}
+ function go(){if(!on){on=true;size();last=performance.now();requestAnimationFrame(loop)}}
+ const C=['#ffb52e','#4be39f','#ff7066','#5aa9ff','#c98bff','#fff'];
+ return{init,burst(n=50,coin=.4){if(calm)return;const r=($('.stage')||document.body).getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=280+Math.random()*560;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,gr:950,a:Math.random()*6,va:(Math.random()-.5)*16,s:4+Math.random()*5,l:1.6+Math.random(),c:C[i%6],coin:Math.random()<coin})}go()},
+ rain(n=130){if(calm)return;for(let i=0;i<n;i++)P.push({x:Math.random()*innerWidth,y:-30-Math.random()*innerHeight*.9,vx:(Math.random()-.5)*60,vy:240+Math.random()*200,gr:260,a:Math.random()*6,va:4+Math.random()*9,s:6+Math.random()*6,l:4.5,c:C[i%6],coin:Math.random()<.7});go()},
+ big(m,pay){const e=h('div',{class:'bigwin',role:'status'},h('div',null,h('b',null,m>=100?'Massive win':m>=40?'Huge win':'Big win'),h('strong',null,'$0.00'),h('span',null,mx(m)))),s=e.querySelector('strong');document.body.append(e);const t0=performance.now(),D=Math.min(2200,900+m*12);let dead=false;const kill=()=>{if(dead)return;dead=true;e.classList.add('out');setTimeout(()=>e.remove(),250)};e.onclick=kill;const k=t=>{const p=Math.min(1,(t-t0)/D);s.textContent=fmt(r2(pay*(1-(1-p)**3)));if(p<1&&!dead)requestAnimationFrame(k)};requestAnimationFrame(k);setTimeout(kill,D+1300);FX.rain(m>=100?220:130)},
+ shake(){const s=$('.stage');if(s&&!calm)s.animate([0,-9,8,-6,4,-2,0].map(x=>({transform:`translate(${x}px,${-x/2}px)`})),{duration:380})}}})();
