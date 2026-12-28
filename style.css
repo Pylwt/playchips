@@ -280,3 +280,7 @@ header h1{font-size:16.500px;font-stretch:98%}@media(min-width:900px){header h1{
 @media(prefers-reduced-motion:reduce){#sheet:not([hidden]) .sheetin{animation:none}}
 .quick{grid-template-columns:repeat(4,1fr);gap:6px}.quick button{min-height:58px;border-radius:14px;background:var(--up)}.quick i{width:46px;max-width:none;font-size:13px}.tot:empty{visibility:hidden}
 @media(max-height:740px){.key{height:46px}.padv{font-size:34px}.sheetin{gap:12px}.quick button{min-height:52px}.quick i{width:42px}}
+
+#gate{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:auto}
+#gate>div{display:grid;gap:14px;width:100%;max-width:360px}
+#gate .btn{min-height:52px;font-size:16px}
