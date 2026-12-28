@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='3.1';
+const VERSION='3.2';
 const GRP=['Table games','Card games','Quick games','Luck games','Slots'],ORDER=[4,1,0,2,3];
 const POPULAR=['blackjack','roulette','plinko','slots','crash','mines','holdem','tumble','baccarat','road'];
 GAMES.find(g=>g.id==='slots').grp=4;
