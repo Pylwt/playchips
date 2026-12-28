@@ -10,7 +10,7 @@ After editing any file, raise the version number at the top of `sw.js` so phones
 
 ## Font
 
-Archivo, under the SIL Open Font License. See `OFL.txt`.
+Archivo, under the SIL Open Font License. See `archivo-font-notice.txt`.
 
 ## Legal
 
